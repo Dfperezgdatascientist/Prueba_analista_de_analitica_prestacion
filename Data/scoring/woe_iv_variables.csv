@@ -1,0 +1,106 @@
+variable,IV,n_bins,tipo,poder_predictivo,estado
+asignacion_total,0.77645,10,num,"Sospechosa (>0,5)",seleccionada
+costo_total_pagado_prev_year,0.72729,9,num,"Sospechosa (>0,5)",seleccionada
+valor_indice,0.38123,10,num,"Fuerte (0,3-0,5)",seleccionada
+inasistencias_total,0.34804,5,num,"Fuerte (0,3-0,5)",seleccionada
+sin_asignacion,0.28069,2,cat,"Media (0,1-0,3)",seleccionada
+cant_examenes_year,0.26794,4,num,"Media (0,1-0,3)",seleccionada
+cant_examenes_unicos_year,0.25554,4,num,"Media (0,1-0,3)",colineal
+idx_Muy alto,0.25151,2,cat,"Media (0,1-0,3)",seleccionada
+ind_paraclinicos,0.24805,2,cat,"Media (0,1-0,3)",colineal
+n_condiciones,0.22245,4,num,"Media (0,1-0,3)",seleccionada
+hosp_previa,0.21315,2,cat,"Media (0,1-0,3)",seleccionada
+cant_hospi,0.21315,2,num,"Media (0,1-0,3)",colineal
+cant_hemograma,0.21287,3,num,"Media (0,1-0,3)",colineal
+cant_marcas_salud,0.20584,3,num,"Media (0,1-0,3)",colineal
+ind_hemograma,0.1982,2,cat,"Media (0,1-0,3)",colineal
+cant_glucosa,0.19427,3,num,"Media (0,1-0,3)",seleccionada
+cant_creatinina,0.18175,3,num,"Media (0,1-0,3)",seleccionada
+ind_glucosa,0.18117,2,cat,"Media (0,1-0,3)",colineal
+cant_hosp_no_qx,0.16704,2,num,"Media (0,1-0,3)",colineal
+ind_creatinina,0.16219,2,cat,"Media (0,1-0,3)",colineal
+edad,0.14899,6,num,"Media (0,1-0,3)",seleccionada
+cant_urg_year_anter,0.14159,3,num,"Media (0,1-0,3)",seleccionada
+cant_uroanalisis,0.13366,2,num,"Media (0,1-0,3)",seleccionada
+ind_uroanalisis,0.13366,2,cat,"Media (0,1-0,3)",colineal
+ind_cronico,0.12181,2,cat,"Media (0,1-0,3)",seleccionada
+idx_Medio,0.10805,2,cat,"Media (0,1-0,3)",seleccionada
+ind_hipertension,0.09891,2,cat,"Débil (0,02-0,1)",colineal
+cant_trigliceridos,0.09697,3,num,"Débil (0,02-0,1)",seleccionada
+cant_col_total,0.09664,3,num,"Débil (0,02-0,1)",colineal
+cant_col_hdl,0.09532,3,num,"Débil (0,02-0,1)",colineal
+ind_gestantes,0.09293,2,cat,"Débil (0,02-0,1)",seleccionada
+ind_trigliceridos,0.09166,2,cat,"Débil (0,02-0,1)",colineal
+ind_col_total,0.09116,2,cat,"Débil (0,02-0,1)",colineal
+ind_col_hdl,0.08993,2,cat,"Débil (0,02-0,1)",colineal
+idx_Alto,0.08675,2,cat,"Débil (0,02-0,1)",seleccionada
+ind_punta_piramide_marca,0.08292,2,cat,"Débil (0,02-0,1)",seleccionada
+imc_valor_25,0.08291,2,cat,"Débil (0,02-0,1)",seleccionada
+cant_microalbuminuria,0.07824,7,cat,"Débil (0,02-0,1)",seleccionada
+ind_tiroide_tsh,0.07735,2,cat,"Débil (0,02-0,1)",seleccionada
+cant_tiroide_tsh,0.07735,2,num,"Débil (0,02-0,1)",colineal
+ind_microalbuminuria,0.07664,2,cat,"Débil (0,02-0,1)",colineal
+imc,0.06675,6,num,"Débil (0,02-0,1)",seleccionada
+ind_cancer,0.05545,2,cat,"Débil (0,02-0,1)",seleccionada
+ind_dislipidemia,0.05312,2,cat,"Débil (0,02-0,1)",seleccionada
+ind_transaminasa_alt,0.04777,2,cat,"Débil (0,02-0,1)",seleccionada
+cant_transaminasa_alt,0.04777,2,num,"Débil (0,02-0,1)",colineal
+ind_proteccionrenal,0.04353,2,cat,"Débil (0,02-0,1)",seleccionada
+ind_transaminasa_ast,0.04237,2,cat,"Débil (0,02-0,1)",colineal
+cant_transaminasa_ast,0.04237,2,num,"Débil (0,02-0,1)",colineal
+ind_multi_frecuentador,0.04203,2,cat,"Débil (0,02-0,1)",seleccionada
+ind_polimedicado,0.04203,2,cat,"Débil (0,02-0,1)",colineal
+genero,0.04189,2,cat,"Débil (0,02-0,1)",seleccionada
+ind_diabetes,0.04102,2,cat,"Débil (0,02-0,1)",seleccionada
+ind_epoc,0.04058,2,cat,"Débil (0,02-0,1)",seleccionada
+ind_cardiovascular,0.03591,2,cat,"Débil (0,02-0,1)",seleccionada
+nivel_ingreso,0.03352,4,cat,"Débil (0,02-0,1)",seleccionada
+ind_proteinac,0.02886,2,cat,"Débil (0,02-0,1)",seleccionada
+ind_insuficienciacardiaca,0.02789,2,cat,"Débil (0,02-0,1)",seleccionada
+idx_Bajo,0.02663,2,cat,"Débil (0,02-0,1)",seleccionada
+ind_psa_prostata,0.02329,2,cat,"Débil (0,02-0,1)",seleccionada
+ind_vel_sedimentacion,0.02186,2,cat,"Débil (0,02-0,1)",seleccionada
+ind_autoinmunes,0.01794,2,cat,"Inútil (<0,02)",IV < umbral
+ind_ejercicio,0.01673,2,cat,"Inútil (<0,02)",IV < umbral
+asignacion_mg,0.01643,2,num,"Inútil (<0,02)",IV < umbral
+ind_acido_urico,0.01609,2,cat,"Inútil (<0,02)",IV < umbral
+imc_piso_18_5,0.0096,2,cat,"Inútil (<0,02)",IV < umbral
+tasa_inasistencia,0.0081,2,num,"Inútil (<0,02)",IV < umbral
+ind_paliativo,0.00809,2,cat,"Inútil (<0,02)",IV < umbral
+ind_obesidad,0.00774,2,cat,"Inútil (<0,02)",IV < umbral
+ind_poliza,0.00734,2,cat,"Inútil (<0,02)",IV < umbral
+ind_huerfanas,0.00629,2,cat,"Inútil (<0,02)",IV < umbral
+ind_artritis,0.00628,2,cat,"Inútil (<0,02)",IV < umbral
+ind_cerebrovascular,0.00608,2,cat,"Inútil (<0,02)",IV < umbral
+ind_pac,0.00578,2,cat,"Inútil (<0,02)",IV < umbral
+ind_asma,0.00412,2,cat,"Inútil (<0,02)",IV < umbral
+ind_licor,0.00345,2,cat,"Inútil (<0,02)",IV < umbral
+ind_fumador,0.00284,2,cat,"Inútil (<0,02)",IV < umbral
+ind_permanente,0.00207,2,cat,"Inútil (<0,02)",IV < umbral
+ind_vrenal,0.00198,2,cat,"Inútil (<0,02)",IV < umbral
+ind_tuberculosis,0.00158,2,cat,"Inútil (<0,02)",IV < umbral
+ind_vih,0.00087,2,cat,"Inútil (<0,02)",IV < umbral
+ind_col_ldl,0.00061,2,cat,"Inútil (<0,02)",IV < umbral
+cant_tamizaje_colon,0.00058,6,cat,"Inútil (<0,02)",IV < umbral
+ind_tamizaje_colon,0.00047,2,cat,"Inútil (<0,02)",IV < umbral
+cant_citologia,0.00038,3,cat,"Inútil (<0,02)",IV < umbral
+ind_citologia,0.00037,2,cat,"Inútil (<0,02)",IV < umbral
+ind_disforia,0.00023,2,cat,"Inútil (<0,02)",IV < umbral
+idx_SIN INFO,0.0002,2,cat,"Inútil (<0,02)",IV < umbral
+valor_indice_nulo,0.0002,2,cat,"Inútil (<0,02)",IV < umbral
+ciudad_ciudad1,0.00014,2,cat,"Inútil (<0,02)",IV < umbral
+ind_ehc,8e-05,2,cat,"Inútil (<0,02)",IV < umbral
+ciudad_ciudad4,3e-05,2,cat,"Inútil (<0,02)",IV < umbral
+ciudad_ciudad2,3e-05,2,cat,"Inútil (<0,02)",IV < umbral
+ciudad_ciudad5,2e-05,2,cat,"Inútil (<0,02)",IV < umbral
+ciudad_ciudad3,0.0,2,cat,"Inútil (<0,02)",IV < umbral
+edad_atipica,0.0,2,cat,"Inútil (<0,02)",IV < umbral
+cant_hosp_qx,0.0,1,num,"Inútil (<0,02)",IV < umbral
+cant_vel_sedimentacion,0.0,1,num,"Inútil (<0,02)",IV < umbral
+cant_proteinac,0.0,1,num,"Inútil (<0,02)",IV < umbral
+cant_psa_prostata,0.0,1,num,"Inútil (<0,02)",IV < umbral
+cant_col_ldl,0.0,1,num,"Inútil (<0,02)",IV < umbral
+cant_acido_urico,0.0,1,num,"Inútil (<0,02)",IV < umbral
+inasistencias_mg,0.0,1,num,"Inútil (<0,02)",IV < umbral
+ind_mamografia,-1e-05,2,cat,"Inútil (<0,02)",IV < umbral
+cant_mamografia,-1e-05,2,cat,"Inútil (<0,02)",IV < umbral

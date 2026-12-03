@@ -1,0 +1,15 @@
+{
+  "name": "Tablero hospitalizacion - neutro",
+  "dataColors": ["#2D6CDF", "#E4572E", "#2E9E6B", "#F2A33A", "#8A94A6", "#6C4DD3", "#1B998B", "#C44569"],
+  "background": "#FFFFFF",
+  "foreground": "#1F2937",
+  "tableAccent": "#2D6CDF",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#1F2937"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#4B5563"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 26, "color": "#1F2937"}
+  },
+  "visualStyles": {
+    "*": {"*": {"title": [{"show": true}], "border": [{"show": false}]}}
+  }
+}

@@ -1,0 +1,5 @@
+# Datos fuente: no versionar (privacidad). El scoring entregable NO contiene datos sensibles.
+Data/Poblacion_activa.csv
+Data/Poblacion_activa.parquet
+.ipynb_checkpoints/
+__pycache__/

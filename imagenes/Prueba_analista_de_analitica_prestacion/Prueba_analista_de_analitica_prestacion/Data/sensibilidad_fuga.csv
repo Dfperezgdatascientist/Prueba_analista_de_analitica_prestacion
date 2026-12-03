@@ -1,0 +1,7 @@
+,AUC,PR-AUC,Precisión@10%
+A. Estricto (modelo final),0.7563,0.2987,0.305
+B. + exámenes,0.7581,0.3007,0.3063
+C. + asignación/inasistencia,0.7927,0.3424,0.3466
+D. + costo_total_pagado_year (fuga),0.9287,0.6595,0.571
+E. + hospitaliza_year (fuga),1.0,1.0,0.9037
+F. Sin costo año previo (robustez),0.7347,0.2828,0.2918

@@ -1,0 +1,17 @@
+[project]
+name = "prueba-analista-de-analitica-prestacion"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Daniel perez", email = "dfperezg@unal.edu.co" }
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+prueba-analista-de-analitica-prestacion = "prueba_analista_de_analitica_prestacion:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"

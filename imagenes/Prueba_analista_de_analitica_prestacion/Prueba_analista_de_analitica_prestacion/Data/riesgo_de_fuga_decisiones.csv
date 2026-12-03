@@ -1,0 +1,13 @@
+variable(s),razón,decisión
+hospitaliza_year,"Copia exacta del objetivo (AUC=1,00)",EXCLUIDA — fuga directa
+costo_total_pagado_year,Costo pagado del año en curso: incluye el costo de la propia hospitalización (la mediana del costo es ~17x mayor en hospitalizados),EXCLUIDA — fuga por consecuencia del evento
+"asignacion_* / inasistencias_* (total, mg, *_mes)","Citas asignadas/perdidas en un periodo no definido; si incluyen el periodo del evento, hospitalizarse genera citas de control (causalidad inversa). Aportan +0,04 AUC, patrón típico de contaminación",EXCLUIDAS del modelo final (uso descriptivo permitido en Excel); verificar con el dueño del dato
+"cant_examenes_*, cant_*/ind_* de exámenes, ind_paraclinicos","Periodo ambiguo (la hospitalización genera exámenes). No mejoran el AUC (+0,002)",EXCLUIDAS por parsimonia y riesgo temporal
+id,"Identificador, sin valor predictivo (y dato personal)",EXCLUIDA (solo se conserva para el scoring)
+"meses_faltantes, cant_meses_expuestos, ind_pvh, cant_pvh, ind_foxigeno, ind_hiperten_pulmo",Constantes,EXCLUIDAS
+ind_multi_frecuentador,Idéntica a ind_polimedicado,EXCLUIDA (redundante)
+clasificacion_valor_indice_txt,Derivada de valor_indice,EXCLUIDA (redundante)
+ciudad,"Sin poder discriminante (tasas 9,0 %–9,1 %) y útil solo como segmentación",Fuera del modelo; se usa para segmentar en Power BI
+"cant_urg_year_anter, costo_total_pagado_prev_year",Explícitamente del periodo anterior,USADAS
+"cant_hospi, cant_hosp_qx, cant_hosp_no_qx",Antecedente de hospitalización. Solo 23 % de los hospitalizados tiene valor >0 (si fuese posterior al evento sería ~100 %),USADAS con supuesto: son historial previo (confirmar)
+"ind_punta_piramide_marca, ind_* de condiciones, cant_marcas_salud, hábitos, demografía, imc, valor_indice",Marcas/estados de la población activa al corte,USADAS con supuesto: vigentes antes del evento

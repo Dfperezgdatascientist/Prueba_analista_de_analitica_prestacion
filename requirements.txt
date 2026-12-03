@@ -1,0 +1,20 @@
+# Python 3.11+ (probado con 3.13)
+pandas>=2.2
+numpy>=1.26
+pyarrow>=15
+scipy>=1.11
+scikit-learn>=1.4
+lightgbm>=4.3
+xgboost>=2.0
+shap>=0.45
+duckdb>=1.0
+matplotlib>=3.8
+seaborn>=0.13
+openpyxl>=3.1
+nbformat>=5.9
+nbconvert>=7.16
+ipykernel>=6.29
+# Solo para crear las tablas dinámicas NATIVAS del Excel (Notebook 01, sección A.3):
+#   Requiere LibreOffice y su puente UNO oficial. No instalar el paquete PyPI "uno".
+#   En Windows, configure SOFFICE_PATH y LIBREOFFICE_PYTHON si no están disponibles automáticamente.
+#   En Debian/Ubuntu: LibreOffice + python3-uno compatible con el Python usado.

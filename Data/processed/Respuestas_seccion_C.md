@@ -1,0 +1,12 @@
+# Sección C — Conocimientos complementarios (IA generativa y automatización)
+
+> El enunciado habla de "diez conocimientos" y de "respuestas 1-5", pero el PDF contiene **6 preguntas**; se responden las 6.
+
+| # | Respuesta | Justificación (≤ 100 palabras) |
+|---|---|---|
+| 1 | **D** | Dar métricas y hallazgos, limitar la respuesta a lo suministrado y **contrastarla con la fuente** evita invenciones (alucinaciones) y resúmenes sesgados. B deja que la herramienta "complete" información; C oculta resultados desfavorables (sesgo de selección); A no verifica el texto contra la fuente, que es el control clave. |
+| 2 | **B** | La variable usa información **posterior** a la consulta, que no existe al autorizarla: es fuga de información. El AUC de 0,96 y su alta importancia son síntomas de que el modelo "ve el futuro". Ni la regularización ni una partición aleatoria lo corrigen. Se elimina y se reevalúa solo con variables disponibles en el momento de la predicción, idealmente con validación temporal. |
+| 3 | **C** | Los clientes con mayor score recibieron acciones que reducen el abandono, así que el resultado observado ya no refleja el riesgo original (efecto de la intervención). Hay que separar **riesgo estimado, efecto de la intervención y desempeño del modelo**, por ejemplo con un grupo de control aleatorio dentro del top-k y evaluando el modelo antes de intervenir. |
+| 4 | **C** | Es un proceso disparado por un evento ("llega un archivo"), por lo que corresponde un flujo **automatizado** por creación de archivo, no uno programado que consulta periódicamente (latencia, ejecuciones vacías). Validar las condiciones **antes** de ejecutar las acciones evita procesar archivos inválidos; validar después (B) ya habría ejecutado acciones. |
+| 5 | **C** | Que la ausencia se concentre en independientes y se asocie al incumplimiento indica que **no es aleatoria**. Eliminar filas sesga la muestra, imputar la media global distorsiona y descartar la variable pierde señal. Primero se analiza el mecanismo de ausencia y se incorpora un **indicador de faltante** junto con una imputación validada (por segmento) midiendo su impacto. |
+| 6 | **B** | Si los asesores aplican lo aprendido del tratamiento a clientes de control hay **contaminación entre grupos** (interferencia), lo que viola el supuesto de independencia entre unidades y sesga el efecto medido hacia cero. Overfitting, desbalance de clases o falta de normalización no son el riesgo del diseño experimental descrito. Se mitiga aleatorizando por asesor o por clúster. |

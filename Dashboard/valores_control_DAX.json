@@ -1,0 +1,40 @@
+{
+  "poblacion": 424110,
+  "hospitalizados": 38323,
+  "tasa_base": 0.09036099125226946,
+  "capacidad_%": 5,
+  "Cupos (k)": 21206,
+  "Personas priorizadas": 21206,
+  "Aciertos TP": 9148,
+  "FP": 12058,
+  "FN": 29175,
+  "Precision top-k": 0.43138734320475336,
+  "Recall top-k": 0.23870782558776713,
+  "Lift": 4.774043945582756,
+  "Umbral": 0.284652,
+  "segmento_mayor_riesgo": "ind_gestante = 1",
+  "prob_media_segmento_mayor_riesgo": 0.75912,
+  "niveles": [
+    {
+      "nivel_riesgo": "Alto",
+      "personas": 21206,
+      "pct": 0.05000117893942609,
+      "prob_media": 0.43394190035838914,
+      "tasa_real": 0.43138734320475336
+    },
+    {
+      "nivel_riesgo": "Medio",
+      "personas": 63616,
+      "pct": 0.1499988210605739,
+      "prob_media": 0.19090813594064387,
+      "tasa_real": 0.19463656941649898
+    },
+    {
+      "nivel_riesgo": "Bajo",
+      "personas": 339288,
+      "pct": 0.8,
+      "prob_media": 0.049954903377071994,
+      "tasa_real": 0.049494824455919455
+    }
+  ]
+}

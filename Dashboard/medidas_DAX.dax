@@ -1,0 +1,76 @@
+// =====================================================================================
+// Medidas DAX - Tablero ejecutivo de priorización de hospitalización (1 página)
+// Modelo (estrella simple, 3 tablas de hechos/auxiliares + 1 parámetro):
+//   Scoring            <- Data/scoring/scoring_hospitalizacion.csv (424.110 filas, 1 fila = 1 afiliado)
+//   Curva_Capacidad    <- Data/scoring/curva_capacidad.csv        (30 filas: capacidad 1%..30%)
+//   Metricas_Modelo    <- Data/scoring/metricas_modelo.csv        (calidad del modelo, test + CV)
+//   Segmentos_Riesgo   <- Data/scoring/segmentos_riesgo.csv       (prob. media y tasa real por segmento)
+//   Capacidad (parámetro What-if)  = GENERATESERIES(1, 30, 1)     (se crea en Modelado > Nuevo parámetro)
+// Relaciones: ninguna es necesaria (Curva_Capacidad y Parametro se consultan con LOOKUPVALUE/SELECTEDVALUE).
+// =====================================================================================
+
+// ---------- Parámetro What-if (Modelado > Nuevo parámetro > Rango numérico: 1 a 30, incremento 1, valor por defecto 5) ----------
+// Se genera la tabla 'Capacidad' y la medida:
+Capacidad seleccionada (%) = SELECTEDVALUE ( Capacidad[Capacidad], 5 )
+
+// ---------- Población y priorización ----------
+Poblacion evaluada = DISTINCTCOUNT ( Scoring[id] )
+
+Hospitalizados reales = SUM ( Scoring[ind_hospitaliza_real] )
+
+Tasa base hospitalizacion = DIVIDE ( [Hospitalizados reales], [Poblacion evaluada] )
+
+Cupos (k) = ROUND ( [Poblacion evaluada] * [Capacidad seleccionada (%)] / 100, 0 )
+
+Personas priorizadas = CALCULATE ( COUNTROWS ( Scoring ), Scoring[ranking] <= [Cupos (k)] )
+
+Umbral de probabilidad =
+    LOOKUPVALUE ( Curva_Capacidad[umbral_probabilidad], Curva_Capacidad[capacidad_pct], [Capacidad seleccionada (%)] )
+
+// ---------- Resultados esperados con la capacidad elegida (matriz de confusión del top-k) ----------
+Aciertos TP = CALCULATE ( SUM ( Scoring[ind_hospitaliza_real] ), Scoring[ranking] <= [Cupos (k)] )
+
+Falsos positivos FP = [Personas priorizadas] - [Aciertos TP]
+
+Falsos negativos FN = [Hospitalizados reales] - [Aciertos TP]
+
+Precision top-k = DIVIDE ( [Aciertos TP], [Personas priorizadas] )
+
+Recall top-k = DIVIDE ( [Aciertos TP], [Hospitalizados reales] )
+
+Lift vs azar = DIVIDE ( [Precision top-k], [Tasa base hospitalizacion] )
+
+// ---------- Distribución de riesgo ----------
+Personas = COUNTROWS ( Scoring )
+
+% de la poblacion = DIVIDE ( [Personas], CALCULATE ( [Personas], ALL ( Scoring ) ) )
+
+Probabilidad media = AVERAGE ( Scoring[probabilidad] )
+
+Tasa real hospitalizacion = DIVIDE ( SUM ( Scoring[ind_hospitaliza_real] ), COUNTROWS ( Scoring ) )
+
+Orden nivel riesgo =                       // para ordenar Alto > Medio > Bajo (usar como "Ordenar por columna")
+    SWITCH ( SELECTEDVALUE ( Scoring[nivel_riesgo] ), "Alto", 1, "Medio", 2, "Bajo", 3 )
+
+// ---------- Segmento de mayor riesgo (tarjeta/etiqueta; excluye segmentos con < 1.000 personas) ----------
+Segmento mayor riesgo =
+VAR t = FILTER ( Segmentos_Riesgo, Segmentos_Riesgo[personas] >= 1000 )
+VAR top = TOPN ( 1, t, Segmentos_Riesgo[prob_media], DESC )
+RETURN CONCATENATEX ( top, Segmentos_Riesgo[variable] & " = " & Segmentos_Riesgo[valor] )
+
+Prob. media segmento mayor riesgo =
+    MAXX ( FILTER ( Segmentos_Riesgo, Segmentos_Riesgo[personas] >= 1000 ), Segmentos_Riesgo[prob_media] )
+
+// ---------- Indicador de calidad del modelo (tarjeta) ----------
+ROC-AUC (test)  = CALCULATE ( MAX ( Metricas_Modelo[valor] ), Metricas_Modelo[metrica] = "ROC_AUC", Metricas_Modelo[conjunto] = "test" )
+PR-AUC (test)   = CALCULATE ( MAX ( Metricas_Modelo[valor] ), Metricas_Modelo[metrica] = "PR_AUC",  Metricas_Modelo[conjunto] = "test" )
+Brier (test)    = CALCULATE ( MAX ( Metricas_Modelo[valor] ), Metricas_Modelo[metrica] = "Brier",   Metricas_Modelo[conjunto] = "test" )
+
+Calidad del modelo (texto) =
+    "ROC-AUC " & FORMAT ( [ROC-AUC (test)], "0.000" ) & " | PR-AUC " & FORMAT ( [PR-AUC (test)], "0.000" )
+        & " (azar " & FORMAT ( [Tasa base hospitalizacion], "0.000" ) & ")"
+
+// ---------- Texto dinámico del título del gráfico capacidad -> resultados ----------
+Titulo capacidad =
+    "Con " & FORMAT ( [Cupos (k)], "#,0" ) & " cupos (" & [Capacidad seleccionada (%)] & " %): "
+        & FORMAT ( [Recall top-k], "0%" ) & " de los hospitalizados capturados, precisión " & FORMAT ( [Precision top-k], "0%" )
