@@ -83,8 +83,6 @@ En Linux/macOS (o WSL), el comando de instalación equivalente es `uv pip instal
 source .venv/bin/activate
 ./run_all.sh                             # ejecuta 01 → 02 → 03 (≈ 15-20 min con 2 CPU)
 ```
-
-La creación de las tablas dinámicas del Excel requiere además LibreOffice (`soffice`) y su puente UNO oficial; consulta las notas de `requirements.txt` para configurar `SOFFICE_PATH` y `LIBREOFFICE_PYTHON` en Windows.
 - Orden obligatorio: **01 → 02 → 03** (03 lee lo que escribe 02). Todo usa `SEED = 42` y rutas relativas a la raíz (los notebooks la detectan solos).
 - No se usó muestra: se entrena y puntúa con las 424.110 filas.
 - Para el tablero: ver `Dashboard/README_PowerBI.md`.
