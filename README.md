@@ -40,9 +40,6 @@ Solución para priorizar afiliados con mayor probabilidad de hospitalización (`
 | 4 | Scoring `.csv`/`.parquet` |Probabilidad, nivel, predicción, periodo y segmentación; sin datos sensibles | `Data/scoring/` |
 | 5 | README |Este archivo (incluye respuestas 1-6) | raíz |
 
-Notas de transparencia:
-- Las tablas dinámicas del Excel se crearon con **LibreOffice** (openpyxl no las soporta); en Excel se abren como tablas dinámicas normales (algunas etiquetas aparecen en inglés: "Sum - …", "Total Result"). Los gráficos están ligados al rango de cada tabla dinámica; si se prefiere un *PivotChart* de Excel puro, se inserta desde la tabla dinámica con un clic. Los valores se **verificaron contra pandas/SQL** (el notebook 01 lo comprueba con `assert`).
-- No se pudo abrir el Excel ni el notebook en Microsoft Excel/Jupyter de escritorio; se validaron con openpyxl y `nbconvert --execute`.
 
 ## 3. Estructura del repositorio
 
